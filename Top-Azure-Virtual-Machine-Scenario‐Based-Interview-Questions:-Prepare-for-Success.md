@@ -137,3 +137,15 @@ To configure periodic disk snapshots for an Azure Virtual Machine, you can utili
 ## Q: You have an Azure Virtual Machine running Windows Server, and you want to enable remote desktop access for multiple users. How can you achieve this?
 
 To enable remote desktop access for multiple users on an Azure Virtual Machine running Windows Server, you can configure the Remote Desktop Services (RDS) role. By installing and configuring the RDS role, you can set up a Remote Desktop Session Host (RD Session Host) server, which allows multiple users to connect to the VM simultaneously using Remote Desktop Protocol (RDP).
+
+## Q: You have an Azure Virtual Machine running Linux, and you want to enable remote SSH access for multiple users. How can you achieve this?
+
+To enable remote SSH access for multiple users on an Azure Virtual Machine running Linux, you can create separate user accounts for each user and configure SSH access control. By adding user accounts with appropriate permissions and configuring SSH access using SSH keys, you can allow multiple users to connect to the VM securely using their individual credentials.
+
+## Q: You have an Azure Virtual Machine running Linux, and you want to deploy and manage containerized applications. How can you achieve this?
+
+To deploy and manage containerized applications on an Azure Virtual Machine running Linux, you can use containerization technologies such as Docker. By installing Docker on the VM, you can create and manage containers that encapsulate the application and its dependencies. Additionally, you can utilize container orchestration platforms like Kubernetes or Azure Kubernetes Service (AKS) to automate the deployment, scaling, and management of containerized applications.
+
+## Q: You have an Azure Virtual Machine running Linux, and you want to enforce a specific network traffic routing configuration. How can you achieve this?
+
+To enforce a specific network traffic routing configuration on an Azure Virtual Machine running Linux, you can utilize Network Security Groups (NSGs) and User Defined Routes (UDRs). NSGs allow you to define inbound and outbound traffic rules, providing control over network traffic. UDRs allow you to define custom routing tables, enabling you to control how traffic flows between subnets and virtual networks.
