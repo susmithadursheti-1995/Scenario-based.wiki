@@ -27,3 +27,7 @@ To automate the deployment and configuration of an Azure Virtual Machine running
 ## Q: You have an existing Azure Virtual Machine, and you need to increase its disk size without affecting its running state. How can you achieve this?
 
 To increase the disk size of an Azure Virtual Machine without impacting its running state, you can leverage Azure Managed Disks. Managed Disks allow you to resize disks on the fly without any downtime. You can either use the Azure portal, Azure CLI, or PowerShell commands to resize the disk to meet your requirements
+
+## Q: You want to enforce secure remote access to an Azure Virtual Machine without exposing RDP or SSH ports to the public internet. How can you achieve this?
+
+To enforce secure remote access to an Azure Virtual Machine without exposing RDP or SSH ports, you can use Azure Bastion. Azure Bastion is a fully managed service that provides secure and seamless RDP and SSH connectivity to your VMs directly from the Azure portal. It eliminates the need for public IP addresses on the VMs and reduces the attack surface area
