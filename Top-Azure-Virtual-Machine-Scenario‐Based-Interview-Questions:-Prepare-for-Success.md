@@ -69,3 +69,11 @@ To configure backup and disaster recovery for an Azure Virtual Machine running a
 ## Q: You have an Azure Virtual Machine running Windows Server, and you need to share files and folders securely with external partners. How can you achieve secure file sharing from the VM?
 
 To achieve secure file sharing from an Azure Virtual Machine running Windows Server, you can leverage Azure File Storage. Azure File Storage provides fully managed file shares accessible over the Server Message Block (SMB) protocol. By creating an Azure file share and configuring appropriate access control, you can securely share files and folders with external partners over the internet.
+
+## Q: You have an Azure Virtual Machine running Linux, and you want to ensure that it can scale automatically based on CPU utilization. How can you achieve this?
+
+To enable automatic scaling of an Azure Virtual Machine running Linux based on CPU utilization, you can use Azure Virtual Machine Scale Sets (VMSS) along with Azure Autoscale. By configuring autoscaling rules based on CPU thresholds, VMSS automatically adds or removes VM instances to meet the desired capacity and optimize resource usage.
+
+## Q: You have an Azure Virtual Machine that needs to communicate with other VMs located in a virtual network within Azure. How can you ensure secure and private communication between these VMs?
+
+To ensure secure and private communication between Azure Virtual Machines located within the same virtual network, you can use Azure Virtual Network (VNet) peering. VNet peering establishes a direct, low-latency connection between virtual networks, allowing VMs in different VNets to communicate securely and privately over Azure’s backbone network.
