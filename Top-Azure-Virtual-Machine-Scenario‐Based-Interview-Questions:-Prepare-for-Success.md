@@ -19,3 +19,7 @@ There are several options available to remotely connect to an Azure Virtual Mach
 ## Q: You have a web application hosted on multiple Azure Virtual Machines, and you want to distribute the incoming traffic evenly across them. How can you achieve load balancing for your VMs?
 
 To achieve load balancing for multiple Azure Virtual Machines hosting a web application, you can use Azure Load Balancer. Azure Load Balancer evenly distributes incoming network traffic to multiple VMs within a backend pool, ensuring high availability and scalability. It can be configured to work with both public and private IP addresses.
+
+## Q: You have an Azure Virtual Machine running Linux, and you want to automate its deployment and configuration using Infrastructure as Code (IaC). Which Azure service can you use for this purpose?
+
+To automate the deployment and configuration of an Azure Virtual Machine running Linux, you can use Azure Resource Manager (ARM) templates. ARM templates are declarative JSON files that define the desired state of your infrastructure. They can be used to provision and configure VMs, along with any associated resources, enabling Infrastructure as Code practices.
