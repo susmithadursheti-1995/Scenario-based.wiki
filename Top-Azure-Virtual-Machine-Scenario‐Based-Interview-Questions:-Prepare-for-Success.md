@@ -77,3 +77,15 @@ To enable automatic scaling of an Azure Virtual Machine running Linux based on C
 ## Q: You have an Azure Virtual Machine that needs to communicate with other VMs located in a virtual network within Azure. How can you ensure secure and private communication between these VMs?
 
 To ensure secure and private communication between Azure Virtual Machines located within the same virtual network, you can use Azure Virtual Network (VNet) peering. VNet peering establishes a direct, low-latency connection between virtual networks, allowing VMs in different VNets to communicate securely and privately over Azure’s backbone network.
+
+## Q: You have an Azure Virtual Machine running Windows Server, and you want to implement custom monitoring and diagnostics. How can you achieve this?
+
+To implement custom monitoring and diagnostics for an Azure Virtual Machine running Windows Server, you can use Azure Monitor along with Azure Monitor Diagnostic Extensions. Azure Monitor allows you to collect and analyze performance metrics, logs, and diagnostics from VMs, while Diagnostic Extensions enable you to customize the collection of additional diagnostic data and redirect it to various Azure storage services or other destinations.
+
+## Q: You have an Azure Virtual Machine running Linux, and you want to enable automatic software updates to keep the VM up to date. How can you configure automatic updates for the VM?
+
+To enable automatic software updates for an Azure Virtual Machine running Linux, you can use the package management system specific to the Linux distribution, such as apt-get for Debian-based distributions or yum for Red Hat-based distributions. By configuring the respective package management system to automatically check for and apply updates, you can keep the VM up to date with the latest patches and security fixes.
+
+## Q: You have a legacy application that requires a specific version of the .NET Framework. How can you ensure that an Azure Virtual Machine is provisioned with the required .NET Framework version?
+
+To ensure that an Azure Virtual Machine is provisioned with a specific version of the .NET Framework, you can utilize Azure Custom Virtual Machine Images. Create a VM, install the required .NET Framework version, and capture it as a custom image. When provisioning new VMs, use this custom image to ensure that the desired .NET Framework version is pre-installed.
