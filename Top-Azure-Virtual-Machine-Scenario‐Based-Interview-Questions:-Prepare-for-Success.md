@@ -149,3 +149,7 @@ To deploy and manage containerized applications on an Azure Virtual Machine runn
 ## Q: You have an Azure Virtual Machine running Linux, and you want to enforce a specific network traffic routing configuration. How can you achieve this?
 
 To enforce a specific network traffic routing configuration on an Azure Virtual Machine running Linux, you can utilize Network Security Groups (NSGs) and User Defined Routes (UDRs). NSGs allow you to define inbound and outbound traffic rules, providing control over network traffic. UDRs allow you to define custom routing tables, enabling you to control how traffic flows between subnets and virtual networks.
+
+## Q: You have an Azure Virtual Machine running Windows Server, and you want to ensure that it remains accessible even if it is moved to a different physical host. How can you achieve this?
+
+To ensure that an Azure Virtual Machine running Windows Server remains accessible even if it is moved to a different physical host, you can leverage features such as Azure Availability Sets or Availability Zones. Availability Sets distribute VMs across fault domains and update domains, ensuring that VMs remain available even if there are hardware or software failures. Availability Zones provide physically separate data centers within a region, offering even higher levels of fault tolerance and ensuring availability during planned or unplanned maintenance events.
