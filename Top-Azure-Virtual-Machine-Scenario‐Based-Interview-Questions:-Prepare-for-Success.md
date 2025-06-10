@@ -35,3 +35,29 @@ To enforce secure remote access to an Azure Virtual Machine without exposing RDP
 ## Q: You need to ensure that an Azure Virtual Machine is automatically started up during business hours and shut down outside those hours to optimize costs. How can you automate this schedule?
 
 To automate the startup and shutdown schedule of an Azure Virtual Machine, you can utilize Azure Automation and Azure Logic Apps. By combining these services, you can create a workflow that triggers VM startup and shutdown actions based on a predefined schedule, such as using a recurring logic app trigger or Azure Automation runbooks.
+
+## Q: You have a web application hosted on an Azure Virtual Machine, and you want to ensure scalability and load balancing. How can you achieve this?
+
+To achieve scalability and load balancing for a web application hosted on an Azure Virtual Machine, you can utilize Azure Load Balancer along with Virtual Machine Scale Sets (VMSS). Azure Load Balancer distributes incoming traffic across multiple VM instances, ensuring high availability. VMSS enables you to automatically scale the number of VM instances based on demand, providing elasticity and efficient load distribution.
+
+## Q: You have an Azure Virtual Machine running Windows Server, and you want to deploy a line-of-business application that requires specific software prerequisites. How can you automate the installation of these prerequisites during VM provisioning?
+
+To automate the installation of specific software prerequisites during Azure Virtual Machine provisioning, you can use Azure Custom Script Extension. The Custom Script Extension allows you to run scripts on VMs after deployment, enabling you to automate the installation of required software packages, dependencies, and configurations.
+
+## Q: You have multiple Azure Virtual Machines running in a resource group, and you want to enforce a consistent set of security rules across all of them. How can you achieve this efficiently?
+
+To enforce consistent security rules across multiple Azure Virtual Machines, you can utilize Azure Network Security Groups (NSGs) and Azure Application Security Groups (ASGs). NSGs define inbound and outbound traffic rules, while ASGs allow you to group VMs based on specific application requirements. By applying NSGs and ASGs at the subnet level, you can ensure consistent security policies across all the VMs within that subnet.
+
+Application Security Groups (ASGs)
+Application Security Groups (ASGs) are Azure features that help you manage network security by grouping virtual machines (VMs) based on application tiers or other logical groupings. ASGs operate at the OSI model’s transport layer (Layer 4), which means they can control network traffic based on the source IP address, destination IP address, source port, and destination port.
+
+Network Security Groups (NSGs)
+Network Security Groups (NSGs), on the other hand, are Azure resources that act as a basic, stateful, and flexible firewall for controlling inbound and outbound network traffic. NSGs operate at the network layer (Layer 3) and the transport layer (Layer 4) of the OSI model, providing a broader range of network security capabilities than ASGs.
+
+## Q: You have a development environment consisting of multiple Azure Virtual Machines, and you want to quickly replicate this environment for testing purposes. How can you create an exact copy of your existing VMs?
+
+To replicate an exact copy of an existing development environment consisting of multiple Azure Virtual Machines, you can use Azure Virtual Machine Images. By capturing a VM as a managed image, you can create new VM instances with the same configuration, software, and data as the source VM. This allows for easy replication and scaling of your development environment.
+
+## Q: You have a requirement to provide remote access to a Windows-based Azure Virtual Machine for a specific duration without sharing credentials. How can you achieve this securely?
+
+To provide temporary remote access to a Windows-based Azure Virtual Machine without sharing credentials, you can use Azure Just-In-Time (JIT) VM Access. JIT VM Access allows you to define time-limited access rules and request access to the VM through the Azure portal. Once approved, the access rule is temporarily applied, granting remote access for the specified duration, after which access is automatically revoked.
