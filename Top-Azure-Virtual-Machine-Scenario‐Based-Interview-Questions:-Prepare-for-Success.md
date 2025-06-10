@@ -10,8 +10,8 @@ Availability Zones (AZs) are physically isolated locations within a cloud region
 
 There are several options available to remotely connect to an Azure Virtual Machine running Windows Server:
 
-### Remote Desktop Protocol (RDP): RDP allows you to connect to the VM using a Remote Desktop client, providing a graphical interface for remote management.
+**Remote Desktop Protocol (RDP)**: RDP allows you to connect to the VM using a Remote Desktop client, providing a graphical interface for remote management.
 
-### <Azure Bastion>: Azure Bastion is a fully managed service that provides secure and seamless RDP and SSH connectivity to your VMs directly from the Azure portal, without exposing public IP addresses.
+**Azure Bastion**: Azure Bastion is a fully managed service that provides secure and seamless RDP and SSH connectivity to your VMs directly from the Azure portal, without exposing public IP addresses.
 
-### Azure Virtual Network VPN Gateway: By setting up a Virtual Network VPN Gateway, you can establish a secure site-to-site VPN connection between your on-premises network and the Azure Virtual Network, allowing you to access VMs through private IP addresses.
+**Azure Virtual Network VPN Gateway**: By setting up a Virtual Network VPN Gateway, you can establish a secure site-to-site VPN connection between your on-premises network and the Azure Virtual Network, allowing you to access VMs through private IP addresses.
