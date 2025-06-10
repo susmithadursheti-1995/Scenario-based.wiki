@@ -30,4 +30,8 @@ To increase the disk size of an Azure Virtual Machine without impacting its runn
 
 ## Q: You want to enforce secure remote access to an Azure Virtual Machine without exposing RDP or SSH ports to the public internet. How can you achieve this?
 
-To enforce secure remote access to an Azure Virtual Machine without exposing RDP or SSH ports, you can use Azure Bastion. Azure Bastion is a fully managed service that provides secure and seamless RDP and SSH connectivity to your VMs directly from the Azure portal. It eliminates the need for public IP addresses on the VMs and reduces the attack surface area
+To enforce secure remote access to an Azure Virtual Machine without exposing RDP or SSH ports, you can use Azure Bastion. Azure Bastion is a fully managed service that provides secure and seamless RDP and SSH connectivity to your VMs directly from the Azure portal. It eliminates the need for public IP addresses on the VMs and reduces the attack surface area.
+
+## Q: You need to ensure that an Azure Virtual Machine is automatically started up during business hours and shut down outside those hours to optimize costs. How can you automate this schedule?
+
+To automate the startup and shutdown schedule of an Azure Virtual Machine, you can utilize Azure Automation and Azure Logic Apps. By combining these services, you can create a workflow that triggers VM startup and shutdown actions based on a predefined schedule, such as using a recurring logic app trigger or Azure Automation runbooks.
