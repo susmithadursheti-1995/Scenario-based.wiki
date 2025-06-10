@@ -23,3 +23,7 @@ To achieve load balancing for multiple Azure Virtual Machines hosting a web appl
 ## Q: You have an Azure Virtual Machine running Linux, and you want to automate its deployment and configuration using Infrastructure as Code (IaC). Which Azure service can you use for this purpose?
 
 To automate the deployment and configuration of an Azure Virtual Machine running Linux, you can use Azure Resource Manager (ARM) templates. ARM templates are declarative JSON files that define the desired state of your infrastructure. They can be used to provision and configure VMs, along with any associated resources, enabling Infrastructure as Code practices.
+
+## Q: You have an existing Azure Virtual Machine, and you need to increase its disk size without affecting its running state. How can you achieve this?
+
+To increase the disk size of an Azure Virtual Machine without impacting its running state, you can leverage Azure Managed Disks. Managed Disks allow you to resize disks on the fly without any downtime. You can either use the Azure portal, Azure CLI, or PowerShell commands to resize the disk to meet your requirements
