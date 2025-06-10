@@ -15,3 +15,7 @@ There are several options available to remotely connect to an Azure Virtual Mach
 **Azure Bastion**: Azure Bastion is a fully managed service that provides secure and seamless RDP and SSH connectivity to your VMs directly from the Azure portal, without exposing public IP addresses.
 
 **Azure Virtual Network VPN Gateway**: By setting up a Virtual Network VPN Gateway, you can establish a secure site-to-site VPN connection between your on-premises network and the Azure Virtual Network, allowing you to access VMs through private IP addresses.
+
+## Q: You have a web application hosted on multiple Azure Virtual Machines, and you want to distribute the incoming traffic evenly across them. How can you achieve load balancing for your VMs?
+
+To achieve load balancing for multiple Azure Virtual Machines hosting a web application, you can use Azure Load Balancer. Azure Load Balancer evenly distributes incoming network traffic to multiple VMs within a backend pool, ensuring high availability and scalability. It can be configured to work with both public and private IP addresses.
