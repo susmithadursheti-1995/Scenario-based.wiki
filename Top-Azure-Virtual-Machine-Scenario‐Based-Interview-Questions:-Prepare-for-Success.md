@@ -89,3 +89,51 @@ To enable automatic software updates for an Azure Virtual Machine running Linux,
 ## Q: You have a legacy application that requires a specific version of the .NET Framework. How can you ensure that an Azure Virtual Machine is provisioned with the required .NET Framework version?
 
 To ensure that an Azure Virtual Machine is provisioned with a specific version of the .NET Framework, you can utilize Azure Custom Virtual Machine Images. Create a VM, install the required .NET Framework version, and capture it as a custom image. When provisioning new VMs, use this custom image to ensure that the desired .NET Framework version is pre-installed.
+
+## Q: You have an Azure Virtual Machine running Linux, and you want to establish a secure connection between this VM and an on-premises network. How can you achieve this?
+
+To establish a secure connection between an Azure Virtual Machine running Linux and an on-premises network, you can use Azure Virtual Network Gateway. Deploy a Virtual Network Gateway in Azure and configure a site-to-site VPN connection between the Virtual Network Gateway and the on-premises network. This allows for secure and encrypted communication between the VM and the on-premises resources.
+
+## Q: You have an Azure Virtual Machine running a highly transactional database, and you need to ensure high-performance storage with low latency. What Azure storage option can you choose for this scenario?
+
+For high-performance storage with low latency for an Azure Virtual Machine running a highly transactional database, you can choose Azure Premium SSD Managed Disks. Premium SSD disks offer high throughput, low latency, and high IOPS (input/output operations per second), making them suitable for workloads that require fast and responsive storage.
+
+## Q: You have an Azure Virtual Machine that runs a legacy application and requires a specific version of the operating system. How can you ensure that the VM is provisioned with the required operating system version?
+
+To ensure that an Azure Virtual Machine is provisioned with a specific version of the operating system, you can utilize Azure Custom Virtual Machine Images. Create a VM with the desired operating system version, install any required patches and configurations, and capture it as a custom image. When provisioning new VMs, use this custom image to ensure that the desired operating system version is pre-installed.
+
+## Q: You have an Azure Virtual Machine running Windows Server, and you need to automate the deployment and configuration of applications and services. How can you achieve this?
+
+To automate the deployment and configuration of applications and services on an Azure Virtual Machine running Windows Server, you can utilize tools such as PowerShell Desired State Configuration (DSC) or Azure Automation. PowerShell DSC allows you to define the desired state of the VM’s configuration and automate the process of applying and maintaining that configuration. Azure Automation provides a cloud-based automation service that can execute runbooks to perform various tasks, including deployment and configuration management.
+
+## Q: You have an Azure Virtual Machine running Windows Server, and you want to apply security updates and patches regularly. How can you automate this process?
+
+To automate the application of security updates and patches on an Azure Virtual Machine running Windows Server, you can use Azure Update Management. Azure Update Management allows you to schedule and orchestrate the deployment of updates, ensuring that the VM remains up to date with the latest security fixes and patches. It provides centralized control and reporting for managing updates across multiple VMs
+
+## Q: You have an Azure Virtual Machine that needs to communicate securely with an Azure SQL Database. How can you achieve secure communication between the VM and the database?
+
+To achieve secure communication between an Azure Virtual Machine and an Azure SQL Database, you can utilize Virtual Network service endpoints and Private Endpoints. By configuring a Virtual Network service endpoint for the Azure SQL Database, you can restrict access to the VM’s virtual network, ensuring that communication occurs over a private network connection rather than the public internet. Additionally, you can use Private Endpoints to securely access the Azure SQL Database over a private IP address.
+
+## Q: You have an Azure Virtual Machine that requires temporary additional compute resources for a short period to handle a spike in workload. How can you scale up the VM temporarily?
+
+To temporarily scale up an Azure Virtual Machine to handle a spike in workload, you can use the Azure VM resize feature. Azure allows you to change the VM size or series on the fly, allowing you to temporarily allocate more compute resources to the VM. Once the workload spike subsides, you can scale the VM back down to its original size.
+
+## Q: You have an Azure Virtual Machine that hosts a website, and you want to ensure that the website is accessible over HTTPS. How can you configure HTTPS for the website?
+
+To configure HTTPS for a website hosted on an Azure Virtual Machine, you need to obtain an SSL/TLS certificate and configure the web server software accordingly. You can obtain an SSL/TLS certificate from a trusted certificate authority or use a self-signed certificate for testing purposes. Once you have the certificate, you need to configure the web server software, such as IIS or Apache, to enable HTTPS and bind the certificate to the appropriate website.
+
+## Q: You have an Azure Virtual Machine running Windows Server, and you want to ensure that the VM can recover quickly in the event of a failure. How can you enable VM disaster recovery?
+
+To enable disaster recovery for an Azure Virtual Machine running Windows Server, you can utilize Azure Site Recovery. Azure Site Recovery allows you to replicate the VM to a secondary Azure region, providing a failover option in case of a disaster. By configuring replication settings and recovery plans, you can ensure that the VM can be quickly recovered and brought online in the secondary region.
+
+## Q: You have an Azure Virtual Machine that hosts a database server, and you want to ensure high availability and data redundancy. How can you configure database replication?
+
+To configure high availability and data redundancy for a database server hosted on an Azure Virtual Machine, you can utilize database replication features provided by the database software. For example, in SQL Server, you can configure Always On Availability Groups to replicate databases across multiple VMs, ensuring that a copy of the database is available in case of a VM or database failure.
+
+## Q: You have an Azure Virtual Machine that requires periodic snapshots of its disks for data protection. How can you configure disk snapshots for the VM?
+
+To configure periodic disk snapshots for an Azure Virtual Machine, you can utilize Azure Disk Snapshot. Azure Disk Snapshot allows you to take point-in-time snapshots of the VM’s disks, capturing the data and configuration at a specific moment. These snapshots can be used for backup purposes or to create new VMs with the same disk state.
+
+## Q: You have an Azure Virtual Machine running Windows Server, and you want to enable remote desktop access for multiple users. How can you achieve this?
+
+To enable remote desktop access for multiple users on an Azure Virtual Machine running Windows Server, you can configure the Remote Desktop Services (RDS) role. By installing and configuring the RDS role, you can set up a Remote Desktop Session Host (RD Session Host) server, which allows multiple users to connect to the VM simultaneously using Remote Desktop Protocol (RDP).
