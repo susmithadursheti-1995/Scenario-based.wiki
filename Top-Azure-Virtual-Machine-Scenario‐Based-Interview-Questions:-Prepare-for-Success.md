@@ -61,3 +61,7 @@ To replicate an exact copy of an existing development environment consisting of 
 ## Q: You have a requirement to provide remote access to a Windows-based Azure Virtual Machine for a specific duration without sharing credentials. How can you achieve this securely?
 
 To provide temporary remote access to a Windows-based Azure Virtual Machine without sharing credentials, you can use Azure Just-In-Time (JIT) VM Access. JIT VM Access allows you to define time-limited access rules and request access to the VM through the Azure portal. Once approved, the access rule is temporarily applied, granting remote access for the specified duration, after which access is automatically revoked.
+
+## Q: You have an Azure Virtual Machine running a database server, and you want to ensure data durability and protection. How can you configure backup and disaster recovery for the VM?
+
+To configure backup and disaster recovery for an Azure Virtual Machine running a database server, you can utilize Azure Backup. Azure Backup provides an automated and secure way to protect VMs by regularly backing up data to a recovery services vault. In the event of a disaster or data loss, you can restore VMs to a previous state or perform file-level recovery.
