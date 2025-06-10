@@ -65,3 +65,7 @@ To provide temporary remote access to a Windows-based Azure Virtual Machine with
 ## Q: You have an Azure Virtual Machine running a database server, and you want to ensure data durability and protection. How can you configure backup and disaster recovery for the VM?
 
 To configure backup and disaster recovery for an Azure Virtual Machine running a database server, you can utilize Azure Backup. Azure Backup provides an automated and secure way to protect VMs by regularly backing up data to a recovery services vault. In the event of a disaster or data loss, you can restore VMs to a previous state or perform file-level recovery.
+
+## Q: You have an Azure Virtual Machine running Windows Server, and you need to share files and folders securely with external partners. How can you achieve secure file sharing from the VM?
+
+To achieve secure file sharing from an Azure Virtual Machine running Windows Server, you can leverage Azure File Storage. Azure File Storage provides fully managed file shares accessible over the Server Message Block (SMB) protocol. By creating an Azure file share and configuring appropriate access control, you can securely share files and folders with external partners over the internet.
