@@ -24,6 +24,7 @@ equivalent command for above pod.yaml in docker is
 `docker run -d nginx:1.4.2 --name nginx -p 8080`
 
 `Kubectl create -f pod.yaml -- Create pod`
+
 `Kubectl delete pod nginx`
 
 ## What is the purpose of kubectl?
@@ -31,10 +32,15 @@ equivalent command for above pod.yaml in docker is
 Kubectl is the primary CLI tool for managing Kubernetes resources and interacting with the cluster. Here are a few common kubectl commands you should be familiar with:
 
 `kubectl get pods 		         # list all Pods`
+
 `kubectl get pods -o wide                 # list all Pods with all details`
+
 `kubectl get services 			 # list all Services`
+
 `kubectl logs <pod-name> 	  	 # view logs of a Pod`
+
 `Kubectl get nodes                        # list all Nodes`
+
 `kubectl exec -it <pod-name> – /bin/sh # open a shell inside a Pod`
 
 What is a Deployment in Kubernetes?
