@@ -20,19 +20,19 @@ Answer: A Dockerfile is a script composed of a series of instructions to assembl
 
 Example:
 
-# Use an official OpenJDK runtime as a parent image
+Use an official OpenJDK runtime as a parent image
 `FROM openjdk:11-jre-slim`
 
-# Set the working directory in the container
+Set the working directory in the container
 `WORKDIR /app`
 
-# Copy the current directory contents into the container at /app
+Copy the current directory contents into the container at /app
 `COPY . /app`
 
-# Compile and package the application using Maven
+Compile and package the application using Maven
 `RUN ./mvnw package`
 
-# Specify the JAR file to run
+Specify the JAR file to run
 `CMD ["java", "-jar", "target/my-java-app.jar"]`
 
 4. How do you create and run a Docker image for a Java application?
@@ -41,10 +41,10 @@ Answer: To create a Docker image, write a Dockerfile and then use the docker bui
 
 Example:
 
-# Build the Docker image
+Build the Docker image
 docker build -t my-java-app .
 
-# Run the Docker container
+Run the Docker container
 docker run -d -p 8080:8080 my-java-app
 This command builds an image named my-java-app and runs a container mapping port 8080 of the host to port 8080 of the container.
 
@@ -81,7 +81,7 @@ services:
 ```
 Running with Docker Compose:
 
-docker-compose up
+`docker-compose up`
 
 7. How do you persist data in Docker containers?
 
@@ -89,7 +89,8 @@ Answer: To persist data in Docker containers, use Docker volumes or bind mounts.
 
 Example:
 
-### docker run -d -p 8080:8080 -v mydata:/var/lib/mysql mysql:5.7
+`docker run -d -p 8080:8080 -v mydata:/var/lib/mysql mysql:5.7`
+
 This command creates a named volume mydata and mounts it to /var/lib/mysql inside the container, ensuring data persistence.
 
 8. What is the difference between Docker volumes and bind mounts?
@@ -100,10 +101,10 @@ Docker Volumes: Managed by Docker, stored in a location controlled by Docker, an
 Bind Mounts: Directly map a directory or file from the host filesystem to the container, providing direct access to the host’s files.
 Example:
 
-# Volume
+Volume
 `docker run -v myvolume:/app/data my-java-app`
 
-# Bind Mount
+Bind Mount
 `docker run -v /path/on/host:/app/data my-java-app`
 
 9. How do you share a Docker image with others?
@@ -154,10 +155,10 @@ Host Network: Removes network isolation between the container and the Docker hos
 Overlay Network: Enables communication between Docker containers across different hosts in a Docker Swarm or Kubernetes cluster.
 Example:
 
-# Create a custom bridge network
+Create a custom bridge network
 `docker network create mynetwork`
 
-# Run containers on the custom network
+Run containers on the custom network
 `docker run -d --network mynetwork --name app my-java-app`
 `docker run -d --network mynetwork --name db mysql:5.7`
 
@@ -170,13 +171,13 @@ Answer: To debug a running Docker container, you can use several commands:
 `docker inspect [container_id]`: Retrieve detailed information about a container.
 Example:
 
-# View container logs
+View container logs
 `docker logs my-java-app`
 
-# Access the container's shell
+Access the container's shell
 `docker exec -it my-java-app /bin/bash`
 
-# Inspect container details
+Inspect container details
 `docker inspect my-java-app`
 
 13. What is Docker Swarm and how does it differ from Kubernetes?
@@ -190,10 +191,10 @@ Scaling: Kubernetes provides more robust and automatic scaling options.
 Ecosystem: Kubernetes has a larger ecosystem and community support with more integrations and tools.
 Example:
 
-# Initialize a Docker Swarm
+Initialize a Docker Swarm
 `docker swarm init`
 
-# Deploy a stack in the Swarm
+Deploy a stack in the Swarm
 `docker stack deploy -c docker-compose.yml mystack`
 
 14. How can you secure Docker containers?
@@ -207,14 +208,14 @@ Use Docker secrets to manage sensitive information.
 Monitor container activity and apply network security policies.
 Example:
 
-# Use a non-root user in a Dockerfile
+Use a non-root user in a Dockerfile
 ```YAML
 FROM openjdk:11-jre-slim
 RUN useradd -ms /bin/bash javauser
 USER javauser
 ```
 
-# Run container with limited capabilities
+Run container with limited capabilities
 
 `docker run --cap-drop ALL --cap-add NET_BIND_SERVICE my-java-app`
 
@@ -229,7 +230,7 @@ Enhanced security by including only the runtime environment.
 Easier to maintain and update Dockerfiles.
 Example:
 
-# Stage 1: Build
+Stage 1: Build
 ```YAML
 FROM maven:3.6.3-jdk-11 as builder
 WORKDIR /app
@@ -237,7 +238,7 @@ COPY . /app
 RUN mvn clean package
 ```
 
-# Stage 2: Runtime
+Stage 2: Runtime
 ```YAML
 FROM openjdk:11-jre-slim
 WORKDIR /app
