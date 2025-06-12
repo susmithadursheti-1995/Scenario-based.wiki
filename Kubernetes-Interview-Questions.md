@@ -6,16 +6,16 @@ In Docker we run container by using docker run command and provide all specifica
 Whereas we provide all specifications in pod.yaml in kubernetes.
 
 Here’s a simple Pod definition YAML file:
-apiVersion: v1
-kind: Pod
-metadata:
-  name: my-pod
-spec:
-  containers:
-  - name: nginx-container
-    image: nginx:1.21
-    ports:
-    - containerPort: 80
+`apiVersion: v1`
+`kind: Pod`
+`metadata:`
+  `name: my-pod`
+`spec:`
+  `containers:`
+  `- name: nginx-container`
+    `image: nginx:1.21`
+    `ports:`
+    `- containerPort: 80`
 
 equivalent command for above pod.yaml in docker is 
 
