@@ -21,19 +21,19 @@ Answer: A Dockerfile is a script composed of a series of instructions to assembl
 Example:
 
 # Use an official OpenJDK runtime as a parent image
-FROM openjdk:11-jre-slim
+`FROM openjdk:11-jre-slim`
 
 # Set the working directory in the container
-WORKDIR /app
+`WORKDIR /app`
 
 # Copy the current directory contents into the container at /app
-COPY . /app
+`COPY . /app`
 
 # Compile and package the application using Maven
-RUN ./mvnw package
+`RUN ./mvnw package`
 
 # Specify the JAR file to run
-CMD ["java", "-jar", "target/my-java-app.jar"]
+`CMD ["java", "-jar", "target/my-java-app.jar"]`
 
 4. How do you create and run a Docker image for a Java application?
 
@@ -56,15 +56,15 @@ COPY: Copies files and directories from the host to the container.
 ADD: Offers all the features of COPY, but also supports extracting TAR files and downloading files from URLs.
 Example:
 
-COPY myapp.jar /app/
-ADD http://example.com/config.yaml /app/config.yaml
+`COPY myapp.jar /app/`
+`ADD http://example.com/config.yaml /app/config.yaml`
 
 6. What is docker-compose and how is it useful for Java developers?
 
 Answer: docker-compose is a tool for defining and running multi-container Docker applications. It uses a YAML file to configure the application’s services, networks, and volumes, making it easier to manage complex applications that require multiple containers.
 
 Example: docker-compose.yml:
-
+```YAML
 version: '3'
 services:
   app:
@@ -78,6 +78,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: example
       MYSQL_DATABASE: testdb
+```
 Running with Docker Compose:
 
 docker-compose up
@@ -88,7 +89,7 @@ Answer: To persist data in Docker containers, use Docker volumes or bind mounts.
 
 Example:
 
-docker run -d -p 8080:8080 -v mydata:/var/lib/mysql mysql:5.7
+### docker run -d -p 8080:8080 -v mydata:/var/lib/mysql mysql:5.7
 This command creates a named volume mydata and mounts it to /var/lib/mysql inside the container, ensuring data persistence.
 
 8. What is the difference between Docker volumes and bind mounts?
@@ -100,23 +101,25 @@ Bind Mounts: Directly map a directory or file from the host filesystem to the co
 Example:
 
 # Volume
-docker run -v myvolume:/app/data my-java-app
+`docker run -v myvolume:/app/data my-java-app`
 
 # Bind Mount
-docker run -v /path/on/host:/app/data my-java-app
+`docker run -v /path/on/host:/app/data my-java-app`
+
 9. How do you share a Docker image with others?
+
 Answer: To share a Docker image, push it to a Docker registry, such as Docker Hub.
 
 Example:
 
 Tag the image:
-docker tag my-java-app username/my-java-app:latest
+`docker tag my-java-app username/my-java-app:latest`
 2. Push the image:
 
-docker push username/my-java-app:latest
+`docker push username/my-java-app:latest`
 3. Others can pull the image using:
 
-docker pull username/my-java-app:latest
+`docker pull username/my-java-app:latest`
 
 10. How can you optimize the size of Docker images for Java applications?
 
@@ -128,17 +131,22 @@ Remove unnecessary files and dependencies after building the application.
 Example:
 
 # Stage 1: Build
+```YAML
 FROM maven:3.6.3-jdk-11 as builder
 WORKDIR /app
 COPY . /app
 RUN mvn clean package
+```
 
 # Stage 2: Runtime
+```YAML
 FROM openjdk:11-jre-slim
 WORKDIR /app
 COPY --from=builder /app/target/my-java-app.jar /app/
 CMD ["java", "-jar", "my-java-app.jar"]
+```
 11. What are Docker networks and why are they important?
+
 Answer: Docker networks allow containers to communicate with each other, providing isolation and security for applications. Docker supports different types of networks:
 
 Bridge Network: The default network, suitable for containers running on a single host.
@@ -147,27 +155,29 @@ Overlay Network: Enables communication between Docker containers across differen
 Example:
 
 # Create a custom bridge network
-docker network create mynetwork
+`docker network create mynetwork`
 
 # Run containers on the custom network
-docker run -d --network mynetwork --name app my-java-app
-docker run -d --network mynetwork --name db mysql:5.7
+`docker run -d --network mynetwork --name app my-java-app`
+`docker run -d --network mynetwork --name db mysql:5.7`
+
 12. How do you debug a running Docker container?
+
 Answer: To debug a running Docker container, you can use several commands:
 
-docker logs [container_id]: View the logs of a container.
-docker exec -it [container_id] /bin/bash: Access the container's shell interactively.
-docker inspect [container_id]: Retrieve detailed information about a container.
+`docker logs [container_id]: View the logs of a container.`
+`docker exec -it [container_id] /bin/bash`: Access the container's shell interactively.
+`docker inspect [container_id]`: Retrieve detailed information about a container.
 Example:
 
 # View container logs
-docker logs my-java-app
+`docker logs my-java-app`
 
 # Access the container's shell
-docker exec -it my-java-app /bin/bash
+`docker exec -it my-java-app /bin/bash`
 
 # Inspect container details
-docker inspect my-java-app
+`docker inspect my-java-app`
 
 13. What is Docker Swarm and how does it differ from Kubernetes?
 
@@ -181,10 +191,11 @@ Ecosystem: Kubernetes has a larger ecosystem and community support with more int
 Example:
 
 # Initialize a Docker Swarm
-docker swarm init
+`docker swarm init`
 
 # Deploy a stack in the Swarm
-docker stack deploy -c docker-compose.yml mystack
+`docker stack deploy -c docker-compose.yml mystack`
+
 14. How can you secure Docker containers?
 Answer: To secure Docker containers, follow these best practices:
 
@@ -197,13 +208,18 @@ Monitor container activity and apply network security policies.
 Example:
 
 # Use a non-root user in a Dockerfile
+```YAML
 FROM openjdk:11-jre-slim
 RUN useradd -ms /bin/bash javauser
 USER javauser
+```
 
 # Run container with limited capabilities
-docker run --cap-drop ALL --cap-add NET_BIND_SERVICE my-java-app
+
+`docker run --cap-drop ALL --cap-add NET_BIND_SERVICE my-java-app`
+
 15. What are multi-stage builds in Docker, and how do they benefit Java applications?
+
 Answer: Multi-stage builds in Docker allow you to use multiple FROM statements in a Dockerfile, enabling the use of intermediate images to create the final image. This reduces the size of the final image by excluding unnecessary build tools and dependencies.
 
 Benefits for Java Applications:
@@ -214,16 +230,20 @@ Easier to maintain and update Dockerfiles.
 Example:
 
 # Stage 1: Build
+```YAML
 FROM maven:3.6.3-jdk-11 as builder
 WORKDIR /app
 COPY . /app
 RUN mvn clean package
+```
 
 # Stage 2: Runtime
+```YAML
 FROM openjdk:11-jre-slim
 WORKDIR /app
 COPY --from=builder /app/target/my-java-app.jar /app/
 CMD ["java", "-jar", "my-java-app.jar"]
+```
 
 16. What are differences Between Dockerization and Containerization
 
@@ -256,14 +276,19 @@ Standardization: Docker provides a standardized environment and a vast ecosystem
 Example Process:
 
 Create a Dockerfile: Define the application environment and dependencies
+
+```YAML
 FROM openjdk:11-jre-slim
 WORKDIR /app
 COPY . /app
 RUN ./mvnw package
 CMD ["java", "-jar", "target/my-java-app.jar"]
+```
+
 2. Build the Docker Image: Use the Dockerfile to build the image.
 
-docker build -t my-java-app .
+`docker build -t my-java-app .`
+
 3. Run the Docker Container: Run the container from the image.
 
-docker run -d -p 8080:8080 my-java-app
+`docker run -d -p 8080:8080 my-java-app`
