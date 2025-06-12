@@ -98,6 +98,7 @@ Since Pods are ephemeral when pod gets down, their IPs can change, meaning the a
 
 A simple Service YAML definition:
 
+```YAML
 apiVersion: v1
 kind: Service
 metadata:
@@ -110,12 +111,14 @@ spec:
       port: 80
       targetPort: 80
   type: ClusterIP
+```
 
 The above Service forwards traffic to Pods that have the label app: my-app
 
 Labels are any key-value pairs that are used to identify that pod. The pod gets its label through the [deployment ](https://www.geeksforgeeks.org/kubernetes-deployments/)which is like a blueprint for the pod before the pod is created. The Selector matches the label. Labels and selectors are required, to make connections between deployment, pods, and services.
 
 What service types are available at Kubernetes Services?
+
 Kubernetes provides four main types of Services, each serving a different networking purpose:
 
 ClusterIP (default): Allows for internal communication of Pods. Only accessible from within the cluster.
@@ -133,17 +136,18 @@ Using secrets allows you to avoid putting secret information into your applicati
 
 Example ConfigMap YAML definition:
 
-
+```YAML
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: my-config
 data:
   database_url: "postgres://db.example.com"
-[Powered By ](https://www.datacamp.com/datalab)
+```
+
 Example secret YAML definition (with base64 encoded data):
 
-
+```YAML
 apiVersion: v1
 kind: Secret
 metadata:
@@ -151,8 +155,10 @@ metadata:
 type: Opaque
 data:
   password: cGFzc3dvcmQ=  # "password" encoded in Base64
+```
 
 What are Namespaces in Kubernetes?
+
 A Namespace is a virtual cluster within a Kubernetes cluster. It helps to organize workloads in multi-tenant environments by isolating resources within a cluster.
 
 Below, you can find a short code snippet that shows how to create a Namespace using kubectl and how to create and fetch Pods in that Namespace:
@@ -173,7 +179,7 @@ Labels are key/value pairs attached to objects (e.g. Pods). They help to organiz
 
 Here is an example Pod that has the labels environment: production and app: nginx:
 
-
+```YAML
 apiVersion: v1
 kind: Pod
 metadata:
@@ -187,7 +193,8 @@ spec:
     image: nginx:1.21
     ports:
     - containerPort: 80
-[Powered By ](https://www.datacamp.com/datalab)
+```
+
 You could now use the following label selector to fetch all Pods that have the label environment: pod assigned:
 
 
@@ -201,7 +208,7 @@ A Persistent Volume Claim (PVC) is a request for storage by a user.
 
 Here’s an example PV and PVC YAML definition: 
 
-
+```YAML
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -214,8 +221,8 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   hostPath:
     path: "/mnt/data"
-[Powered By ](https://www.datacamp.com/datalab)
-
+```
+```YAML
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -226,6 +233,7 @@ spec:
   resources:
     requests:
       storage: 1Gi
+```
 
 What is Kubernetes networking, and how does it work?
 
@@ -246,7 +254,7 @@ Roles and ClusterRoles: Define the actions allowed on resources.
 RoleBindings and ClusterRoleBindings: Assign roles to users or service accounts.
 The following YAML shows an example role that only allows read-only access to Pods:
 
-
+```YAML
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -255,10 +263,11 @@ rules:
   - apiGroups: [""]
     resources: ["pods"]
     verbs: ["get", "watch", "list"]
+```
 
 This pod-reader role can now be bound to a user using RoleBinding:
 
-
+```YAML
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
@@ -270,6 +279,7 @@ roleRef:
   kind: Role
   name: pod-reader
   apiGroup: rbac.authorization.k8s.io
+```
 
 How does Kubernetes autoscaling work?
 
@@ -281,7 +291,7 @@ Cluster Autoscaler: Adjusts the number of worker nodes in the cluster based on r
 You can create an HPA using kubectl:
 
 
-kubectl autoscale deployment nginx --cpu-percent=50 --min=1 --max=10
+`kubectl autoscale deployment nginx --cpu-percent=50 --min=1 --max=10`
 
 The above command creates an HPA for a Deployment with the name nginx and tries to keep the average CPU utilization across all Pods at 50%, with a minimum number of replicas at 1 and a maximum number of replicas at 10.
 
@@ -295,33 +305,31 @@ Use kubectl exec to open an interactive shell and investigate from inside the co
 Use kubectl get pods --field-selector=status.phase=Failed to list all failing Pods.
 
 # get logs of a specific Pod
-kubectl get logs <pod-name>
+`kubectl get logs <pod-name>`
 
 # describe the Pod and check events
-kubectl describe pod <pod-name>
+`kubectl describe pod <pod-name>`
 
 # open an interactive shell inside the Pod
-kubectl exec -it <pod-name> – /bin/sh
+`kubectl exec -it <pod-name> – /bin/sh`
 
 # check all failing pods
-kubectl get pods --field-selector=status.phase=Failed
+`kubectl get pods --field-selector=status.phase=Failed`
 
 How do you perform rolling updates and rollbacks in Kubernetes?
 
 Kubernetes Deployments support rolling updates to avoid downtime. You can perform a rolling update by editing a Deployment or explicitly setting its image to a new version using:
 
 
-kubectl set image deployment/my-deployment nginx=nginx:1.21
+`kubectl set image deployment/my-deployment nginx=nginx:1.21`
 
 You can then check the Deployment status:
 
-
-kubectl rollout status deployment my-deployment
+`kubectl rollout status deployment my-deployment`
 
 If you want to roll back to the previous version, you can run:
 
-
-kubectl rollout undo deployment my-deployment
+`kubectl rollout undo deployment my-deployment`
 
 What is an Ingress in Kubernetes, and how does it work?
 
@@ -329,6 +337,8 @@ An Ingress is an API object that manages external HTTP/HTTPS access to Services 
 
 Example Ingress YAML definition:
 
+
+```YAML
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -345,15 +355,17 @@ spec:
                 name: my-service
                 port:
                   number: 80
+```
 
 How does Kubernetes handle resource limits and requests?
+
 Kubernetes allows you to set resource requests and limits for Pods to ensure fair allocation and avoid the overuse of cluster resources.
 
 Requests are the minimum amount of CPU and memory a Pod needs. They are permanently assigned to a Pod.
 Limits are the maximum a Pod can use. They are not assigned to the Pod, but if it requires more resources, it can grow until the limit is reached.
 Example YAML Pod definition that sets resource requests and limits:
 
-
+```YAML
 apiVersion: v1
 kind: Pod
 metadata:
@@ -369,6 +381,7 @@ spec:
         limits:
           memory: "512Mi"
           cpu: "500m"
+```
 
 What happens if a Pod resource needs to grow beyond the assigned limits?
 
@@ -377,6 +390,7 @@ If a Pod’s memory consumption exceeds its assigned memory limit, Kubernetes im
 Unlike memory, if a Pod exceeds its assigned CPU limit, it is not killed. Instead, Kubernetes throttles CPU usage, causing the application to slow down.
 
 What are StatefulSets, and how do they differ from Deployments?
+
 A StatefulSet is used for stateful applications that require stable network identities, persistent storage, and ordered deployment. Unlike Deployments, StatefulSets ensure that:
 
 Pods have stable and unique network identities, where Pods are named like pod-0, pod-1 etc.
@@ -384,6 +398,7 @@ Pods are created, updated, and deleted in order.
 Each Pod retains persistent storage across restarts. Persistent storage is defined as part of the StatefulSet YAML definition.
 
 What is a service mesh, and why is it used in Kubernetes?
+
 A service mesh manages service-to-service communication, providing:
 
 Traffic management (load balancing, canary deployments).
@@ -394,6 +409,7 @@ All these features are included in the infrastructure layer, so no code changes 
 Popular Kubernetes service mesh solutions include: Istio, Linkerd and Consul.
 
 How can you secure a Kubernetes cluster?
+
 Follow the 4C security model to secure a Kubernetes cluster:
 
 Cloud provider security: Use IAM roles and firewall rules.
@@ -411,12 +427,12 @@ Here’s an example for tainting a node only to accept specific workloads:
 
 
 kubectl taint nodes node1 key1=value1:NoSchedule
-[Powered By ](https://www.datacamp.com/datalab)
+
 This means no Pod can be scheduled on node1 until it has the required Toleration.
 
 A Toleration is added in the PodSpec section like the following:
 
-
+```YAML
 apiVersion: v1
 kind: Pod
 metadata:
@@ -433,6 +449,7 @@ spec:
     operator: "Equal"
     value: “value1”
     effect: "NoSchedule"
+```
 
 The Pod would be allowed to be scheduled on node1.
 
