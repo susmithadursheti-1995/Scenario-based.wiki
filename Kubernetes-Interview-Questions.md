@@ -70,6 +70,8 @@ spec:
         ports:
         - containerPort: 80
 ```
+As we submitted deployment yaml manifest. kubernetes will implement autoscaling using replica set. It will always ensure three replicas on the controller as we given replica set as 3 in manifest file.
+
 
 How to verify applications and issues in applications or debug pods?
 
