@@ -72,12 +72,24 @@ spec:
 ```
 As we submitted deployment yaml manifest. kubernetes will implement autoscaling using replica set. It will always ensure three replicas on the controller as we given replica set as 3 in manifest file.
 
+Controllers in kubernetes always ensure that desired state in manifest file is there in kubernetes cluster.
+
 
 How to verify applications and issues in applications or debug pods?
 
 `Kubectl describe pod nginx (print all information of the pod)`
 
 `Kubectl logs nginx (pod name)`
+
+
+Difference between replica set and deployment?
+
+Replica set is a kubernetes controller that implements the autohealing feature by maintaining desired state in deployment yaml file. When deployment is created automatically replicaset is created which is responsible for tracking this controller behaviour in kubernetes.
+
+What is ideal pod size or ideal pod count?
+
+It depends on upon the number of concurrent users or number of requests and number of  users.
+
 
 
 
