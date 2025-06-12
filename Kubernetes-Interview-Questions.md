@@ -6,34 +6,36 @@ In Docker we run container by using docker run command and provide all specifica
 Whereas we provide all specifications in pod.yaml in kubernetes.
 
 Here’s a simple Pod definition YAML file:
-`apiVersion: v1`
-`kind: Pod`
-`metadata:`
-  `name: my-pod`
-`spec:`
-  `containers:`
-  `- name: nginx-container`
-    `image: nginx:1.21`
-    `ports:`
-    `- containerPort: 80`
+```YAML
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-pod
+spec:
+  containers:
+  - name: nginx-container
+    image: nginx:1.21
+    ports:
+    - containerPort: 80
+```
 
 equivalent command for above pod.yaml in docker is 
 
-docker run -d nginx:1.4.2 --name nginx -p 8080
+`docker run -d nginx:1.4.2 --name nginx -p 8080`
 
-Kubectl create -f pod.yaml -- Create pod
-Kubectl delete pod nginx
+`Kubectl create -f pod.yaml -- Create pod`
+`Kubectl delete pod nginx`
 
 ## What is the purpose of kubectl?
 
 Kubectl is the primary CLI tool for managing Kubernetes resources and interacting with the cluster. Here are a few common kubectl commands you should be familiar with:
 
-kubectl get pods 		         # list all Pods
-kubectl get pods -o wide                 # list all Pods with all details
-kubectl get services 			 # list all Services
-kubectl logs <pod-name> 	  	 # view logs of a Pod
-Kubectl get nodes                        # list all Nodes
-kubectl exec -it <pod-name> – /bin/sh # open a shell inside a Pod
+`kubectl get pods 		         # list all Pods`
+`kubectl get pods -o wide                 # list all Pods with all details`
+`kubectl get services 			 # list all Services`
+`kubectl logs <pod-name> 	  	 # view logs of a Pod`
+`Kubectl get nodes                        # list all Nodes`
+`kubectl exec -it <pod-name> – /bin/sh # open a shell inside a Pod`
 
 What is a Deployment in Kubernetes?
 
@@ -41,7 +43,7 @@ A Deployment in Kubernetes acts as wrapper on top of pod that manages the lifecy
 
 Here’s how a simple Deployment definition YAML file looks like: 
 
-
+```YAML
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -61,12 +63,13 @@ spec:
         image: nginx:1.21
         ports:
         - containerPort: 80
+```
 
 How to verify applications and issues in applications or debug pods?
 
-Kubectl describe pod nginx (print all information of the pod)
+`Kubectl describe pod nginx (print all information of the pod)`
 
-Kubectl logs nginx (pod name)
+`Kubectl logs nginx (pod name)`
 
 
 
