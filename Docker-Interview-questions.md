@@ -13,9 +13,13 @@ There are two big pieces to Docker: The Docker Engine, which is the Docker binar
 Answer: The key components of Docker architecture include:
 
 Docker Client: The command-line interface to interact with Docker.
+
 Docker Daemon (dockerd): The background service running on the host machine that manages Docker objects (images, containers, networks, and volumes).
+
 Docker Images: Read-only templates used to create containers, often built from a Dockerfile.
+
 Docker Containers: The runnable instances of Docker images, containing everything needed to run an application.
+
 Docker Registry: A repository for storing and distributing Docker images, such as Docker Hub
 
 3. What is a Dockerfile and how is it used?
