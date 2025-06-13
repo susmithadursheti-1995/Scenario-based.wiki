@@ -17,6 +17,7 @@ Docker Client: The command-line interface to interact with Docker.
 Docker Daemon (dockerd): The background service running on the host machine that manages Docker objects (images, containers, networks, and volumes).
 
 Docker Images: Read-only templates used to create containers, often built from a Dockerfile.
+
 A Docker image, or container image, is a standalone, executable file used to create a container.
 
 Docker Containers: The runnable instances of Docker images, containing everything needed to run an application.
@@ -83,6 +84,7 @@ ADD: Offers all the features of COPY, but also supports extracting TAR files and
 Example:
 
 `COPY myapp.jar /app/`
+
 `ADD http://example.com/config.yaml /app/config.yaml`
 
 6. What is docker-compose and how is it useful for Java developers?
@@ -90,6 +92,7 @@ Example:
 Answer: docker-compose is a tool for defining and running multi-container Docker applications. It uses a YAML file to configure the application’s services, networks, and volumes, making it easier to manage complex applications that require multiple containers.
 
 Example: docker-compose.yml:
+
 ```YAML
 version: '3'
 services:
@@ -105,6 +108,7 @@ services:
       MYSQL_ROOT_PASSWORD: example
       MYSQL_DATABASE: testdb
 ```
+
 Running with Docker Compose:
 
 `docker-compose up`
@@ -128,9 +132,11 @@ Bind Mounts: Directly map a directory or file from the host filesystem to the co
 Example:
 
 Volume
+
 `docker run -v myvolume:/app/data my-java-app`
 
 Bind Mount
+
 `docker run -v /path/on/host:/app/data my-java-app`
 
 9. How do you share a Docker image with others?
@@ -140,10 +146,13 @@ Answer: To share a Docker image, push it to a Docker registry, such as Docker Hu
 Example:
 
 Tag the image:
+
 `docker tag my-java-app username/my-java-app:latest`
+
 2. Push the image:
 
 `docker push username/my-java-app:latest`
+
 3. Others can pull the image using:
 
 `docker pull username/my-java-app:latest`
@@ -158,6 +167,7 @@ Remove unnecessary files and dependencies after building the application.
 Example:
 
 # Stage 1: Build
+
 ```YAML
 FROM maven:3.6.3-jdk-11 as builder
 WORKDIR /app
@@ -166,6 +176,7 @@ RUN mvn clean package
 ```
 
 # Stage 2: Runtime
+
 ```YAML
 FROM openjdk:11-jre-slim
 WORKDIR /app
