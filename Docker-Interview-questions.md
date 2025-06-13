@@ -17,6 +17,7 @@ Docker Client: The command-line interface to interact with Docker.
 Docker Daemon (dockerd): The background service running on the host machine that manages Docker objects (images, containers, networks, and volumes).
 
 Docker Images: Read-only templates used to create containers, often built from a Dockerfile.
+A Docker image, or container image, is a standalone, executable file used to create a container.
 
 Docker Containers: The runnable instances of Docker images, containing everything needed to run an application.
 
