@@ -30,18 +30,23 @@ Answer: A Dockerfile is a script composed of a series of instructions to assembl
 Example:
 
 Use an official OpenJDK runtime as a parent image
+
 `FROM openjdk:11-jre-slim`
 
 Set the working directory in the container
+
 `WORKDIR /app`
 
 Copy the current directory contents into the container at /app
+
 `COPY . /app`
 
 Compile and package the application using Maven
+
 `RUN ./mvnw package`
 
 Specify the JAR file to run
+
 `CMD ["java", "-jar", "target/my-java-app.jar"]`
 
 4. How do you create and run a Docker image for a Java application?
