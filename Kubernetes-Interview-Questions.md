@@ -255,9 +255,12 @@ Kubernetes networking allows for communication between Pods, Services, and exter
 
 Key networking concepts in Kubernetes include:
 
-Pod-to-pod communication: Each Pod gets a unique IP assigned and can communicate within the cluster. 
+Pod-to-pod communication: Each Pod gets a unique IP assigned and can communicate within the cluster.
+
 Service-to-pod communication: Services provide a stable network endpoint for a group of Pods, as Pods are ephemeral. Each pod gets a new IP assigned every time it is created.
+
 Ingress controllers: Manage external HTTP/HTTPS traffic.
+
 Network policies: Define rules to restrict or allow communication between Pods.
 
 What is Role-Based Access Control (RBAC) in Kubernetes?
