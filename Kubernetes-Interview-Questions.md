@@ -163,14 +163,13 @@ A Namespace is a virtual cluster within a Kubernetes cluster. It helps to organi
 
 Below, you can find a short code snippet that shows how to create a Namespace using kubectl and how to create and fetch Pods in that Namespace:
 
-
-# create a namespace called “dev”
+create a namespace called “dev”
 kubectl create namespace dev
 
-# create a Pod in that namespace
+create a Pod in that namespace
 kubectl run nginx --image=nginx --namespace=dev
 
-# get Pods in that namespace
+get Pods in that namespace
 kubectl get pods --namespace=dev
 
 What are Labels and Selectors in Kubernetes?
@@ -304,16 +303,20 @@ Use kubectl describe pod to inspect events and recent state changes.
 Use kubectl exec to open an interactive shell and investigate from inside the container.
 Use kubectl get pods --field-selector=status.phase=Failed to list all failing Pods.
 
-# get logs of a specific Pod
+get logs of a specific Pod
+
 `kubectl get logs <pod-name>`
 
-# describe the Pod and check events
+describe the Pod and check events
+
 `kubectl describe pod <pod-name>`
 
-# open an interactive shell inside the Pod
+open an interactive shell inside the Pod
+
 `kubectl exec -it <pod-name> – /bin/sh`
 
-# check all failing pods
+check all failing pods
+
 `kubectl get pods --field-selector=status.phase=Failed`
 
 How do you perform rolling updates and rollbacks in Kubernetes?
