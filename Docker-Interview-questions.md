@@ -27,6 +27,10 @@ Docker Registry: A repository for storing and distributing Docker images, such a
 
 Answer: A Dockerfile is a script composed of a series of instructions to assemble a Docker image. It defines the base image, application dependencies, environment variables, and commands to run the application.
 
+or
+
+A Dockerfile is a text file containing instructions for building a Docker image. It's like a recipe that specifies how to create a self-contained software environment, including the base image, dependencies, and application configuration. 
+
 Example:
 
 Use an official OpenJDK runtime as a parent image
