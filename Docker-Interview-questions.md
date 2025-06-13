@@ -65,10 +65,13 @@ Answer: To create a Docker image, write a Dockerfile and then use the docker bui
 Example:
 
 Build the Docker image
-docker build -t my-java-app .
+
+`docker build -t my-java-app .`
 
 Run the Docker container
-docker run -d -p 8080:8080 my-java-app
+
+`docker run -d -p 8080:8080 my-java-app`
+
 This command builds an image named my-java-app and runs a container mapping port 8080 of the host to port 8080 of the container.
 
 5. How do you use COPY and ADD instructions in a Dockerfile?
