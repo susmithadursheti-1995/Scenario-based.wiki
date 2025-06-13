@@ -75,6 +75,16 @@ Run the Docker container
 
 This command builds an image named my-java-app and runs a container mapping port 8080 of the host to port 8080 of the container.
 
+docker run: This is the base command to create and start a new container from a Docker image.
+
+-d: This flag stands for detached mode, meaning the container runs in the background and doesn't block your terminal.
+
+-p 8080:8080: This maps port 8080 on your host machine to port 8080 inside the container.
+
+The format is hostPort:containerPort.
+This is useful if your Java app inside the container listens on port 8080, and you want to access it via http://localhost:8080 on your machine.
+my-java-app: This is the name of the Docker image you want to run. It must be available locally or on Docker Hub (or another registry if configured).
+
 5. How do you use COPY and ADD instructions in a Dockerfile?
 
 Answer: Both COPY and ADD instructions are used to copy files and directories into a Docker image, but they have different functionalities:
