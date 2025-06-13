@@ -164,12 +164,25 @@ A Namespace is a virtual cluster within a Kubernetes cluster. It helps to organi
 Below, you can find a short code snippet that shows how to create a Namespace using kubectl and how to create and fetch Pods in that Namespace:
 
 create a namespace called “dev”
+
 kubectl create namespace dev
 
+or
+
+kind: Namespace
+apiVersion: v1
+metadata:
+  name: dev
+  labels:
+    name: dev
+kubectl apply -f dev.yaml
+
 create a Pod in that namespace
+
 kubectl run nginx --image=nginx --namespace=dev
 
 get Pods in that namespace
+
 kubectl get pods --namespace=dev
 
 What are Labels and Selectors in Kubernetes?
