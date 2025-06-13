@@ -169,12 +169,14 @@ kubectl create namespace dev
 
 or
 
+```YAML
 kind: Namespace
 apiVersion: v1
 metadata:
   name: dev
   labels:
     name: dev
+```
 kubectl apply -f dev.yaml
 
 create a Pod in that namespace
