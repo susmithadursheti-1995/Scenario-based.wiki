@@ -53,6 +53,11 @@ Specify the JAR file to run
 
 `CMD ["java", "-jar", "target/my-java-app.jar"]`
 
+
+How do you use CMD and ENTRYPOINT instructions in a Dockerfile?
+
+https://medium.com/container-talks/understand-cmd-and-entrypoint-differences-in-docker-d11105cc5454
+
 4. How do you create and run a Docker image for a Java application?
 
 Answer: To create a Docker image, write a Dockerfile and then use the docker build command. To run the image, use the docker run command.
