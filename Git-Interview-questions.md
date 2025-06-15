@@ -89,4 +89,165 @@ git diff --name-only <commit-hash>^ <commit-hash>
 
 - This compares the commit with its previous one (commit-hash^), listing only the changed files.
 
+6. How will you fix a broken commit? What command you will use?
+
 Let me know if you’d like further clarification or variations of this command!
+
+Fixing a broken commit in Git depends on the issue, but here are common approaches:
+
+1. Amend the Last Commit (Fix Commit Message or Add/Remove Changes)
+
+If you need to edit the last commit, you can use:
+
+git commit --amend
+
+- Opens the commit message editor, allowing you to change it.
+
+- Includes newly staged changes in the same commit.
+
+To fix a commit message directly:
+
+git commit --amend -m "New commit message"
+
+In Git, stash is a powerful feature that temporarily saves changes that haven’t been committed, allowing you to work on something else without losing progress.
+
+How Git Stash Works
+
+Imagine you’re in the middle of making changes but need to switch branches or pull updates before committing. Instead of committing unfinished work, you can stash it:
+
+git stash
+
+- Stores uncommitted changes safely.
+
+- Returns the working directory to a clean state.
+
+Viewing Stashed Changes
+
+To see the saved stashes:
+
+git stash list
+
+- Displays all stashed changes with identifiers like stash@{0}, stash@{1}, etc.
+
+Applying Stashed Changes
+
+To bring back the most recent stash:
+
+git stash apply
+
+- Keeps the stash after applying, allowing reuse.
+
+Or, apply and remove it:
+
+git stash pop
+
+- Applies the stash and deletes it from the list.
+
+Removing a Specific Stash
+
+If you want to discard a particular stash:
+
+git stash drop stash@{1}
+
+When to Use Git Stash?
+
+- When switching branches temporarily.
+
+- When pulling latest changes before committing work.
+
+- When organizing unfinished work without committing.
+
+Would you like an example scenario where stash is particularly useful? Let me know!
+
+8. Explain about “git cherry-pick”?
+
+This command enables you to pick up commits from a branch within a repository and apply it to another branch. This command is useful to undo changes when any commit is accidentally made to the wrong branch. Then, you can switch to the correct branch and use this command to git cherry-pick the commit.
+
+9. Can you tell the difference between git pull and git fetch?
+
+Git pull command pulls new changes or commits from a particular branch from your central repository and updates your target branch in your local repository. (Git pull = git fetch + git merge)
+
+Git fetch is also used for the same purpose but it works in a slightly different way. When you perform a git fetch, it pulls all new commits from the desired branch and stores it in a new branch in your local repository. If you want to reflect these changes in your target branch, git fetch must be followed with a git merge.
+
+10. What is origin in Git?
+
+Origin refers to the remote repository that a project was originally cloned from and is used instead of the original repository’s URL.
+
+11. What is the difference between resetting and reverting?
+git reset changes the state of the branch to a previous one by removing all of the states after the desired commit,
+
+git revert does it through the creation of new reverting commits and keeping the original one intact.
+
+12. What is ‘staging area’ or ‘index’ in Git?
+That before completing the commits, it can be formatted and reviewed in an intermediate area known as ‘Staging Area’ or ‘Index’. Every change is first verified in the staging area and then that change is committed to the repository.
+
+![image](https://github.com/user-attachments/assets/be7d6ae9-22c1-453f-9f4f-805003fe6816)
+
+If you've accidentally deleted a Git branch, you can often recover it using Git reflog, which tracks changes to branch tips.
+
+Steps to Recover a Deleted Branch
+
+- Find the Last Commit of the Deleted Branch
+
+Run:
+
+git reflog
+
+- This shows a history of recent actions, including branch deletions.
+
+- Look for the commit hash where the branch was last active.
+
+- Restore the Branch Using the Commit Hash
+
+Once you find the commit hash, recreate the branch:
+
+git checkout -b <branch-name> <commit-hash>
+
+
+- This creates a new branch pointing to the last known commit.
+
+Alternative Approach
+
+If you remember the branch name but not the commit hash, you can try:
+
+git log --all --decorate --oneline --graph
+
+- This helps visualize all commits and find the missing branch.
+
+14. What is Head in Git?
+
+Git maintains a variable for referencing, called HEAD to the latest commit in the recent checkout branch. So if we make a new commit in the repo then the pointer or HEAD is going to move or change its position to point to a new commit.
+
+Basic Git Commands — Refresh your mind once again
+
+git init: creating a new repository.
+
+git clone: to copy or check out the working repository.
+
+git pull: fetch the code already in the repository.
+
+git push: sending the changes to the master branch.
+
+git add: It adds file changes in an existing directory to index.
+
+git commit –m [type in a message] — It is used to snapshot or record a file.
+
+git diff [first branch] [second branch] — it is used to display the differences present between the two branches.
+
+git rest [commit] — It is used to undo all the changes that have been incorporated as a part of a commit after a specified commit has taken place.
+
+git reset –hard [commit] — This command is used to discard all the history and takes us to the last specified commit.
+
+git log –follow [file] — his is similar to that of git log with the additional difference that it lists the version history for a particular file.
+
+git show [commit] — This is used to display the metadata and all the content related changes of a particular commit.
+
+git tag [commitID] — This is used to give particular tags to the code commits.
+
+git branch [branch-name] — This is used to create a new branch.
+
+git branch –d [branch name] — It is used to delete the current branch name specified.
+
+git checkout [branch-name] — It is helpful in switching from one branch to another.
+
+git status: To know the comparison between the working directories and index.
