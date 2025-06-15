@@ -61,3 +61,32 @@ git commit –m “commit message”
 2. Create a new commit to undo all the changes that were made in the bad commit. Use the following command:
 
 git revert <commit id>
+
+4. Tell about the commands git reset — mixed and git merge — abort?.
+
+git reset — mixed is used to undo changes made in the working directory and staging area.
+
+git merge — abort helps stop the merge process and return back to the state before the merging began.
+
+5. How will you find a list of files that has been modified in a particular commit?
+
+To find the list of files modified in a particular commit in Git, you can use the following command:
+
+git show --name-only <commit-hash>
+
+Explanation:
+
+- git show <commit-hash> displays details about the commit, including changes made.
+
+- --name-only ensures only the file names that were changed are listed, without showing the diff.
+
+Alternative Approach:
+
+You can also use:
+
+git diff --name-only <commit-hash>^ <commit-hash>
+
+
+- This compares the commit with its previous one (commit-hash^), listing only the changed files.
+
+Let me know if you’d like further clarification or variations of this command!
