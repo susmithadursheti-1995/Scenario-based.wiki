@@ -49,3 +49,15 @@ A merge conflict is an event that takes place when Git is unable to automaticall
 3. The final step is to create a new commit with the help of the git commit command
 
 4. Git will create a new merge commit to finalize the merge
+
+3. How to revert a commit that has already been pushed and made public?
+
+There are two processes through which you can revert a commit:
+
+1. Remove or fix the bad file in a new commit and push it to the remote repository. Then commit it to the remote repository using:
+
+git commit –m “commit message”
+
+2. Create a new commit to undo all the changes that were made in the bad commit. Use the following command:
+
+git revert <commit id>
