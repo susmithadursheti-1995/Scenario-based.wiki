@@ -37,3 +37,15 @@ When to Use What?- Use merge when you want to preserve history and see when bran
 - Use rebase when you prefer a cleaner, linear history and don't mind modifying commits.
 
 Both methods have their place. Merging is more forgiving, while rebasing is powerful but requires caution—especially if working in a shared repository. Need more insights? I'm here!
+
+2. Have you faced the situation where you resolve conflicts in Git? How?
+
+A merge conflict is an event that takes place when Git is unable to automatically resolve differences in code between two commits. Git can merge the changes automatically only if the commits are on different lines or branches. Here are the steps that will help you resolve conflicts in Git:
+
+1. The easiest way to resolve a conflicted file is to open it and make any necessary changes
+
+2. After editing the file, we can use the git add a command to stage the new merged content
+
+3. The final step is to create a new commit with the help of the git commit command
+
+4. Git will create a new merge commit to finalize the merge
