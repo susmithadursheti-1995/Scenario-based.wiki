@@ -50,10 +50,24 @@ Compile and package the application using Maven
 
 `RUN ./mvnw package`
 
+This line is used when building a Docker image. Here's what it means:
+🍳 Imagine you're preparing your app inside a Docker "kitchen"
+- RUN: Says, “Hey Docker, do this while building the image.”
+- ./mvnw: Runs the Maven Wrapper, which is a helper tool bundled in your project. It works even if Maven isn't installed on the system.
+- package: Tells Maven to build your Java app and create a JAR file. The result usually goes into the target/ folder.
+
 Specify the JAR file to run
 
 `CMD ["java", "-jar", "target/my-java-app.jar"]`
 
+We are asking to run using jar and giving jar file location which contains the app, usually created when we run mvn package.
+
+Hey, when you start this container, run my Java program!
+
+- CMD: This tells Docker what to do when the container starts.
+- "java": Run the Java program.
+- "-jar": Use a Java Archive file (a .jar file).
+- "target/my-java-app.jar": This is the actual file that contains your app, usually created when you run mvn package. It’s in the target/ folder.
 
 How do you use CMD and ENTRYPOINT instructions in a Dockerfile?
 
